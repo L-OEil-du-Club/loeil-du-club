@@ -679,110 +679,206 @@
             <div class="mb-20 reveal">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-8 border-b border-emerald-500/30">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block mb-1">Univers 01 • Accompagnement Associations</span>
-                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Offres Consulting Sportif & Administratif</h3>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block mb-1">Univers 01 • Conseil & Accompagnement des Associations Sportives</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Formules d'Accompagnement & Modules à la Carte</h3>
                     </div>
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold w-fit">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>Devis adaptés aux budgets associatifs & subventions</span>
+                        <span>Rendez-vous découverte 45 min offert • 07.78.15.33.84</span>
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- 3 FORMULES PRINCIPALES CONSULTING -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+                    <!-- Diagnostic & Impulsion : 990 € HT -->
                     <div class="glass-card rounded-3xl p-7 sm:p-8 border-emerald-500/20 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Point de départ</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Diagnostic & Lancement</span>
                                 <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i>
                             </div>
-                            <h4 class="font-display font-bold text-xl text-white mb-2">Diagnostic & Audit Club</h4>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Diagnostic & Impulsion</h4>
                             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Un état des lieux clair, objectif et opérationnel pour identifier les priorités d'organisation, de gouvernance ou de structuration sportive.
+                                Un état des lieux complet à 360° de votre association pour poser un diagnostic clair et lancer un plan d'action concret.
                             </p>
 
                             <div class="p-4 rounded-2xl bg-navy-950/80 border border-emerald-500/20 mb-6">
-                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
-                                <span class="font-display font-extrabold text-2xl text-white">Sur devis modulable</span>
-                                <span class="text-xs text-slate-400 block mt-0.5">Forfait ajusté à la taille et aux enjeux du club</span>
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarif formule</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">990 €</span>
+                                    <span class="text-sm font-bold text-emerald-300">HT</span>
+                                </div>
+                                <span class="text-xs text-slate-400 block mt-0.5">Paiement en 3x sans frais disponible</span>
                             </div>
 
                             <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Entretiens dirigeants, éducateurs & bénévoles clés</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Analyse du fonctionnement administratif et sportif</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Restitution écrite + feuille de route priorisée</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Audit complet à 360° du club</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Questionnaires dirigeants & licenciés</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Rapport de diagnostic formalisé</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Restitution & plan d'action</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Paiement en 3x sans frais</span></li>
                             </ul>
                         </div>
 
-                        <button onclick="selectOfferForContact('consulting', 'Diagnostic & Audit Club')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
-                            Demander un devis Diagnostic
+                        <button onclick="selectOfferForContact('consulting', 'Diagnostic & Impulsion — 990 € HT')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
+                            Choisir Diagnostic & Impulsion (990 € HT)
                         </button>
                     </div>
 
+                    <!-- Saison Sereine : 250 € HT / mois (Formule recommandée) -->
                     <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-emerald-950/60 to-navy-950 border-2 border-emerald-400 shadow-xl shadow-emerald-950/50 flex flex-col justify-between relative">
-                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-emerald-400 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider shadow">
-                            Le plus demandé par les clubs
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-emerald-400 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider shadow whitespace-nowrap">
+                            Formule Recommandée
                         </div>
 
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4 mt-1">
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Mission ciblée</span>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Accompagnement régulier</span>
                                 <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
                             </div>
-                            <h4 class="font-display font-bold text-xl text-white mb-2">Accompagnement Projet & Structuration</h4>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Saison Sereine</h4>
                             <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                                Construction concrète de votre projet sportif & associatif, organigramme bénévole, dossiers partenaires/subventions ou structuration technique.
+                                Un pilotage régulier, des outils concrets et un support continu tout au long de la saison pour passer de la gestion d'urgence au développement serein.
                             </p>
 
                             <div class="p-4 rounded-2xl bg-navy-900/90 border border-emerald-400/30 mb-6">
-                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
-                                <span class="font-display font-extrabold text-2xl text-white">Formule adaptée au budget</span>
-                                <span class="text-xs text-slate-400 block mt-0.5">Devis clair selon le périmètre et le nombre de séances</span>
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarif mensuel</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">250 €</span>
+                                    <span class="text-sm font-bold text-emerald-300">HT / mois</span>
+                                </div>
+                                <span class="text-xs text-slate-400 block mt-0.5">Lissage sur 10 à 12 mois</span>
                             </div>
 
                             <ul class="space-y-3 text-xs sm:text-sm text-slate-100 mb-8">
-                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Rédaction du projet club ou réorganisation des pôles</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Création des supports (fiches missions, plaquettes, dossiers)</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Présence terrain / réunions bureau + suivi des livrables</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Audit initial à 360° inclus</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Point de pilotage régulier</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Support questions / réponses continu</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Création fiches de poste & outils</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Lissage sur 10 à 12 mois</span></li>
                             </ul>
                         </div>
 
-                        <button onclick="selectOfferForContact('consulting', 'Accompagnement Projet & Structuration')" class="w-full py-4 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-extrabold text-sm transition-all text-center shadow-lg shadow-emerald-500/20">
-                            Construire cette mission avec vous
+                        <button onclick="selectOfferForContact('consulting', 'Saison Sereine — 250 € HT / mois')" class="w-full py-4 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-extrabold text-sm transition-all text-center shadow-lg shadow-emerald-500/20">
+                            Choisir Saison Sereine (250 € HT/mois)
                         </button>
                     </div>
 
+                    <!-- Cap Croissance : 1 800 € HT -->
                     <div class="glass-card rounded-3xl p-7 sm:p-8 border-emerald-500/20 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4">
-                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Saison complète</span>
-                                <i data-lucide="calendar-range" class="w-5 h-5 text-emerald-400"></i>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Développement & Financements</span>
+                                <i data-lucide="trending-up" class="w-5 h-5 text-emerald-400"></i>
                             </div>
-                            <h4 class="font-display font-bold text-xl text-white mb-2">Suivi Annuel / Sur Mesure</h4>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Cap Croissance</h4>
                             <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                                Un appui continu tout au long de la saison pour sécuriser la gouvernance, l'administratif, l'encadrement technique et les temps forts du club.
+                                Structuration complète de votre stratégie sponsors, dossiers de subventions et événements majeurs pour franchir un cap.
                             </p>
 
                             <div class="p-4 rounded-2xl bg-navy-950/80 border border-emerald-500/20 mb-6">
-                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
-                                <span class="font-display font-extrabold text-2xl text-white">Sur devis saisonnier</span>
-                                <span class="text-xs text-slate-400 block mt-0.5">Échelonnement et périmètre calibrés selon vos moyens</span>
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarif formule</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">1 800 €</span>
+                                    <span class="text-sm font-bold text-emerald-300">HT</span>
+                                </div>
+                                <span class="text-xs text-slate-400 block mt-0.5">Inclut option complémentaire</span>
                             </div>
 
                             <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Points réguliers bureau & coordination du projet saison</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Appui sur subventions, labellisations & partenariats</span></li>
-                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Accompagnement terrain des éducateurs et dirigeants</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Plaquette & dossier Sponsors</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Stratégie mécénat & partenaires</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Montage dossiers subventions (ANS/FDVA)</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Structuration d'événements majeurs</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Option complémentaire</span></li>
                             </ul>
                         </div>
 
-                        <button onclick="selectOfferForContact('consulting', 'Suivi Annuel / Sur Mesure')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
-                            Demander un suivi saisonnier
+                        <button onclick="selectOfferForContact('consulting', 'Cap Croissance — 1 800 € HT')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
+                            Choisir Cap Croissance (1 800 € HT)
                         </button>
+                    </div>
+                </div>
+
+                <!-- 4 MODULES À LA CARTE CONSULTING -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-emerald-500/20">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block">Besoins ciblés</span>
+                            <h4 class="font-display font-bold text-xl sm:text-2xl text-white">Modules à la Carte</h4>
+                        </div>
+                        <span class="text-xs text-slate-400">À commander seuls ou en complément d'une formule</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h5 class="font-bold text-white text-base">Dossier Partenaires & Sponsoring</h5>
+                                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs shrink-0">Dès 450 € HT</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Création d'une plaquette sponsors attractive et structuration des contreparties.
+                                </p>
+                            </div>
+                            <button onclick="selectOfferForContact('consulting', 'Module à la carte : Dossier Partenaires & Sponsoring (Dès 450 € HT)')" class="text-left text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                <span>Demander ce module</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h5 class="font-bold text-white text-base">Pack Communication saison</h5>
+                                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs shrink-0">650 € HT</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Charte graphique réseaux sociaux, templates Canva éditables et stratégie média.
+                                </p>
+                            </div>
+                            <button onclick="selectOfferForContact('consulting', 'Module à la carte : Pack Communication saison (650 € HT)')" class="text-left text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                <span>Demander ce module</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h5 class="font-bold text-white text-base">Structuration Bénévolat & RH</h5>
+                                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs shrink-0">500 € HT</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Organigramme clair, fiches de postes bénévoles et trames d'accueil / fidélisation.
+                                </p>
+                            </div>
+                            <button onclick="selectOfferForContact('consulting', 'Module à la carte : Structuration Bénévolat & RH (500 € HT)')" class="text-left text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                <span>Demander ce module</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-navy-950/80 border border-white/10 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-3 mb-2">
+                                    <h5 class="font-bold text-white text-base">Séminaire vision dirigeants</h5>
+                                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs shrink-0">600 € HT</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Animation d'une journée de travail pour fédérer le bureau et fixer le cap à 3-5 ans.
+                                </p>
+                            </div>
+                            <button onclick="selectOfferForContact('consulting', 'Module à la carte : Séminaire vision dirigeants (600 € HT)')" class="text-left text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                <span>Demander ce module</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. FORMULES PLATEFORME SPORT TRACKER -->
+            <!-- 2. FORMULES PLATEFORME SPORT TRACKER (INCHANGÉES) -->
             <div class="reveal">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 mb-8 border-b border-amber-500/30">
                     <div>
@@ -1081,6 +1177,16 @@
 
                                 <div class="flex items-center gap-3.5 text-slate-300">
                                     <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Ligne directe & RDV découverte (45 min offert)</span>
+                                        <a href="tel:0778153384" class="font-semibold text-emerald-400 hover:underline">07.78.15.33.84</a>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400 shrink-0">
                                         <i data-lucide="map-pin" class="w-5 h-5"></i>
                                     </div>
                                     <div>
@@ -1197,7 +1303,7 @@
                     </div>
                     <div>
                         <span class="font-display font-bold text-white text-base">L'ŒIL DU CLUB</span>
-                        <span class="text-xs text-slate-500 block">Antoine Bouvier • Consulting Club & Sport Tracker</span>
+                        <span class="text-xs text-slate-500 block">Antoine Bouvier • Consulting Club & Sport Tracker • 07.78.15.33.84</span>
                     </div>
                 </div>
 
@@ -1206,6 +1312,7 @@
                     <a href="#sport-tracker" class="hover:text-amber-400 transition-colors">Pôle Sport Tracker</a>
                     <a href="#tarifs" class="hover:text-white transition-colors">Tarifs</a>
                     <a href="#approche-terrain" class="hover:text-white transition-colors">10 ans de terrain</a>
+                    <button type="button" onclick="openLegalModal()" class="hover:text-white transition-colors underline underline-offset-4">Mentions légales</button>
                     <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Accès Sport Tracker ↗</a>
                 </div>
 
@@ -1215,6 +1322,70 @@
             </div>
         </div>
     </footer>
+
+    <!-- ==================== FENÊTRE MODALE MENTIONS LÉGALES ==================== -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-white/15 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-white/10">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block mb-1">Informations réglementaires</span>
+                    <h3 class="font-display font-bold text-2xl text-white">Mentions légales</h3>
+                </div>
+                <button type="button" onclick="closeLegalModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Fermer les mentions légales">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-white text-sm sm:text-base mb-1">1. Éditeur du site</h4>
+                    <p>
+                        Le site <strong class="text-white">L'Œil du Club</strong> (organisation <strong class="text-white">L-OEil-du-Club</strong>) est édité par <strong class="text-white">Antoine Bouvier</strong>, exerçant en <strong class="text-white">micro-entreprise</strong>.
+                    </p>
+                    <p class="text-slate-400 mt-1">
+                        Adresse : <strong class="text-slate-200">9 b rue de paris</strong> • SIRET : <strong class="text-slate-200">10782241300012</strong> • Téléphone : <a href="tel:0778153384" class="text-emerald-400 hover:underline">07.78.15.33.84</a> • E-mail : <a href="mailto:antoine.bouvier@loeilduclub.com" class="text-emerald-400 hover:underline">antoine.bouvier@loeilduclub.com</a>.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm sm:text-base mb-1">2. Directeur de la publication</h4>
+                    <p>
+                        Le directeur de la publication est <strong class="text-white">Antoine Bouvier</strong>, fondateur de <strong class="text-white">L'Œil du Club</strong>.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm sm:text-base mb-1">3. Hébergement et services liés</h4>
+                    <p>
+                        Ce site vitrine est hébergé via <strong class="text-white">GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis).
+                    </p>
+                    <p class="text-slate-400 mt-1">
+                        L'application web <strong class="text-amber-400">Sport Tracker</strong> est accessible à l'adresse <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">loeil-du-club-sport-tracker.base44.app</a> (hébergement et paiement gérés par la plateforme respective).
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm sm:text-base mb-1">4. Propriété intellectuelle</h4>
+                    <p>
+                        Les textes, visuels, logos (<code class="text-slate-200">logo oeil du club.png</code>, <code class="text-slate-200">logo sport tracker.webp</code>), captures, schémas tactiques et contenus présentés sur ce site sont la propriété d'<strong class="text-white">Antoine Bouvier / L'Œil du Club</strong> ou de leurs auteurs respectifs. Toute reproduction ou diffusion sans accord préalable est interdite.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm sm:text-base mb-1">5. Données personnelles et contact</h4>
+                    <p>
+                        Les informations saisies dans le formulaire de contact (nom, club/structure, adresse e-mail, discipline et message) servent uniquement à répondre à votre demande de renseignement, de diagnostic ou de démonstration. Pour toute demande d'accès, de rectification ou de suppression, contactez Antoine Bouvier au <a href="tel:0778153384" class="text-emerald-400 hover:underline">07.78.15.33.84</a> ou par e-mail à <a href="mailto:antoine.bouvier@loeilduclub.com" class="text-emerald-400 hover:underline">antoine.bouvier@loeilduclub.com</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+                <button type="button" onclick="closeLegalModal()" class="px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-extrabold text-xs transition-colors">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== FENÊTRE MODALE ==================== -->
     <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
@@ -1666,6 +1837,27 @@
             );
         }
 
+        function openLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Erreur rendu icônes mentions légales :', err);
+            }
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
         function openModal(title, body, showSportTrackerLink = false) {
             const modal = document.getElementById('custom-modal');
             const titleEl = document.getElementById('modal-title');
@@ -1816,6 +2008,3 @@
     </script>
 </body>
 </html>
-```[cite: 1, 2]
-
-Assurez-vous simplement que le fichier image **`logo oeil du club.png`** est bien placé dans le même dossier que votre fichier `.html`[cite: 1, 2]. Si vous souhaitez modifier d'autres emplacements (comme le logo Sport Tracker ou d'autres visuels), dites-le-moi !
