@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Œil du Club | Consulting Sportif & Plateforme Sport Tracker</title>
+    <meta name="description" content="L'Œil du Club par Antoine Bouvier : 10 ans d'expérience terrain au service du sport amateur. Pôle 01 Consulting Sportif & Administratif et Pôle 02 Sport Tracker.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts : Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060A13',
+                            900: '#0B1120',
+                            800: '#131C31',
+                            700: '#1E293B',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        amber: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Styles globaux et effets visuels sur mesure */
+        body {
+            background-color: #060A13;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(19, 28, 49, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-grid {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tactical-token {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-300">
+
+    <!-- ==================== NAVIGATION FIXE ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo principal de marque dans l'en-tête (haut à gauche) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform overflow-hidden border border-white/20">
+                        <img
+                            src="logo oeil du club.png"
+                            alt="Logo L'Œil du Club"
+                            class="w-full h-full object-contain"
+                            onerror="handleBrandLogoError(this)"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">L'ŒIL DU <span class="text-emerald-400">CLUB</span></span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium">Conseil & Technologie Sportive</span>
+                    </div>
+                </a>
+
+                <!-- Menu Ordinateur -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#consulting" class="text-sm font-semibold text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Pôle Consulting Club</span>
+                    </a>
+                    <a href="#sport-tracker" class="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span>Pôle Sport Tracker</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-amber-500/20 text-amber-400 rounded-md border border-amber-500/30">App Web</span>
+                    </a>
+                    <a href="#tarifs" class="text-sm font-semibold text-slate-300 hover:text-white transition-colors">Tarifs</a>
+                    <a href="#approche-terrain" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">10 ans de terrain</a>
+                </nav>
+
+                <!-- Boutons d'action Ordinateur -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/60 rounded-xl transition-all flex items-center gap-1.5">
+                        <span>Ouvrir Sport Tracker</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <a href="#contact" class="px-5 py-2.5 text-sm font-semibold text-navy-950 bg-emerald-400 hover:bg-emerald-300 rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
+                        Contact & Devis
+                    </a>
+                </div>
+
+                <!-- Bouton Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Ouvrir le menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#consulting" class="block px-4 py-3 rounded-xl text-base font-semibold text-emerald-400 hover:bg-white/5">01. Pôle Consulting Club</a>
+            <a href="#sport-tracker" class="block px-4 py-3 rounded-xl text-base font-semibold text-amber-400 hover:bg-white/5">02. Pôle Sport Tracker (App Web)</a>
+            <a href="#tarifs" class="block px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white/5">Tarifs & Formules</a>
+            <a href="#approche-terrain" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5">10 ans d'expérience terrain</a>
+            <div class="pt-3 flex flex-col gap-3 border-t border-white/10">
+                <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="w-full py-3 text-center text-sm font-semibold text-amber-400 border border-amber-500/40 rounded-xl">
+                    Accéder à Sport Tracker ↗
+                </a>
+                <a href="#contact" class="w-full py-3 text-center text-sm font-semibold text-navy-950 bg-emerald-400 rounded-xl">
+                    Prendre contact
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION ACCUEIL & SÉLECTEUR DE PÔLES ==================== -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-grid overflow-hidden">
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm font-medium text-slate-300 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>10 ans d'expérience au cœur du sport amateur • Deux pôles dédiés</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12] mb-6">
+                    Deux expertises distinctes au service de <span class="text-white underline decoration-emerald-500/60 decoration-4 underline-offset-8">votre réalité terrain</span>
+                </h1>
+
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-12">
+                    Parce que les besoins d'un bureau directeur ne sont pas ceux d'un entraîneur le week-end, <strong class="text-white font-semibold">L'Œil du Club</strong> s'articule autour de deux activités indépendantes et spécialisées. Choisissez votre pôle :
+                </p>
+            </div>
+
+            <!-- SÉLECTEUR VISUEL DES DEUX PÔLES DISTINCTS -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- CARTE PÔLE 01 : CONSULTING (VERT ÉMERAUDE) -->
+                <div class="rounded-3xl p-7 sm:p-9 bg-gradient-to-b from-emerald-950/50 to-navy-900/90 border-2 border-emerald-500/40 hover:border-emerald-400 transition-all shadow-2xl shadow-emerald-950/50 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
+                                Pôle 01 • Accompagnement Associations
+                            </span>
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="compass" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                            L'Œil du Club — <span class="text-emerald-400">Consulting Sportif & Administratif</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Un accompagnement humain et pragmatique dédié aux présidents, dirigeants bénévoles et responsables techniques pour structurer durablement leur association sportive.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200 mb-8">
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>Audit, projet sportif & associatif</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>Gouvernance & bénévolat</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>Coordination technique & éducateurs</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>Partenariats & gestion administrative</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#consulting" class="flex-1 py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm text-center transition-all flex items-center justify-center gap-2">
+                            <span>Explorer le pôle Consulting</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARTE PÔLE 02 : SPORT TRACKER (AMBRE / OR) -->
+                <div class="rounded-3xl p-7 sm:p-9 bg-gradient-to-b from-amber-950/40 to-navy-900/90 border-2 border-amber-500/40 hover:border-amber-400 transition-all shadow-2xl shadow-amber-950/40 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <span class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                                Pôle 02 • Plateforme Multi-Sports
+                            </span>
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-3">
+                            L'Œil du Club — <span class="text-amber-400">Sport Tracker</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            L'application web tout-en-un conçue pour les entraîneurs, staffs et analystes (Rugby, Football, Basketball, Handball) : marquage vidéo, schémas tactiques, effectifs et rapports PDF.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200 mb-8">
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Marquage vidéo & raccourcis 1-4</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Schémas tactiques animés</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Effectifs, stats & calendrier</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-navy-950/60 px-3 py-2 rounded-xl border border-white/5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Rapports PDF & exports match</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="#sport-tracker" class="flex-1 py-4 px-5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-sm text-center transition-all flex items-center justify-center gap-2">
+                            <span>Découvrir Sport Tracker</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="py-4 px-5 rounded-2xl bg-navy-950 hover:bg-navy-800 text-amber-400 border border-amber-500/40 font-bold text-sm text-center transition-all flex items-center justify-center gap-1.5">
+                            <span>Accès direct</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PÔLE 01 : CONSULTING SPORTIF & ADMINISTRATIF ==================== -->
+    <section id="consulting" class="py-24 lg:py-32 bg-gradient-to-b from-navy-900 via-emerald-950/20 to-navy-900 border-t-4 border-emerald-500 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 reveal">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold uppercase tracking-wider mb-4">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        <span>Pôle 01 • Accompagnement des Associations & Clubs Sportifs</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-5">
+                        L'Œil du Club — <span class="text-emerald-400">Consulting Sportif & Administratif</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Un accompagnement opérationnel sur mesure pour soulager les dirigeants bénévoles, clarifier l'organisation interne et bâtir un projet de club solide, cohérent et durable dans le respect des contraintes du sport amateur.
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button onclick="selectContactSubject('consulting')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        <span>Demander un diagnostic club</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Audit & Structuration du Projet Sportif & Associatif -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="compass" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">1. Audit & Structuration du Projet Sportif & Associatif</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Formalisation d'un projet club clair à 3 ou 5 ans qui fédère dirigeants, éducateurs, joueurs et familles autour d'une vision partagée.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Audit complet des forces, freins et besoins du club</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Définition de la politique sportive par catégorie d'âge</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Rédaction du document de référence du club</span></li>
+                    </ul>
+                </div>
+
+                <!-- 2. Gouvernance & Mobilisation des Bénévoles -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">2. Gouvernance & Mobilisation des Bénévoles</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Répartition claire des rôles au sein du comité directeur pour éviter l'essoufflement des dirigeants et fidéliser les forces vives.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Organigramme fonctionnel & fiches de mission claires</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Création de commissions (sportive, partenariats, animation)</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Méthodes pour recruter et intégrer de nouveaux bénévoles</span></li>
+                    </ul>
+                </div>
+
+                <!-- 3. Coordination Technique & Éducateurs -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">3. Coordination Technique & Éducateurs</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Harmonisation des contenus d'entraînement et accompagnement des éducateurs bénévoles pour faire progresser toutes les équipes.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Fil conducteur pédagogique de l'école de sport aux seniors</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Appui terrain auprès des éducateurs et responsables d'équipes</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Suivi du parcours de formation fédérale de vos encadrants</span></li>
+                    </ul>
+                </div>
+
+                <!-- 4. Partenariats & Recherche de Financements -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">4. Partenariats & Recherche de Financements</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Diversification des ressources financières du club pour sécuriser le budget annuel et financer vos projets d'équipement ou d'emploi.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Création de plaquettes partenaires et offres de sponsoring</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Montage et suivi des dossiers de subventions (ANS, collectivités)</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Fidélisation du réseau de partenaires locaux</span></li>
+                    </ul>
+                </div>
+
+                <!-- 5. Gestion Administrative & Organisation Associative -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">5. Gestion Administrative & Organisation</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Mise en place d'outils simples et efficaces pour fluidifier le secrétariat, les licences, le suivi budgétaire et la conformité associative.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Outils partagés de suivi des licences, cotisations et plannings</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Préparation des assemblées générales et bilans d'activité</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Accompagnement aux dossiers de labellisation fédérale</span></li>
+                    </ul>
+                </div>
+
+                <!-- 6. Vie de Club & Communication -->
+                <div class="glass-card rounded-3xl p-7 border-emerald-500/15 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+                            <i data-lucide="megaphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">6. Vie de Club & Communication</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Renforcement de l'identité du club, de la convivialité et de sa visibilité auprès des licenciés, des familles et du territoire.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Calendrier d'animations et d'événements fédérateurs</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Structuration de la communication interne et réseaux sociaux</span></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Accueil et fidélisation des nouveaux licenciés et parents</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PÔLE 02 : PLATEFORME SPORT TRACKER ==================== -->
+    <section id="sport-tracker" class="py-24 lg:py-32 bg-gradient-to-b from-navy-950 via-amber-950/15 to-navy-950 border-t-4 border-amber-500 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 reveal">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-extrabold uppercase tracking-wider mb-4">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Pôle 02 • Application d'Analyse Vidéo & Tactique</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-5">
+                        L'Œil du Club — <span class="text-amber-400">Sport Tracker</span>
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Conçue pour les entraîneurs, staffs et analystes de <strong class="text-white">Rugby, Football, Basketball et Handball</strong> : regroupez vidéo de match, schémas tactiques, effectifs et rapports PDF sur une seule plateforme web.
+                    </p>
+                </div>
+
+                <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+                    <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
+                        <span>Ouvrir Sport Tracker</span>
+                        <i data-lucide="external-link" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bloc Interactif Sport Tracker -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 border-2 border-amber-500/30 shadow-2xl mb-14 reveal">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+                    <!-- Logo Sport Tracker à la place des 3 points de fenêtre -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden border border-amber-400/40 shrink-0">
+                            <img
+                                id="sport-tracker-bar-logo"
+                                src="logo sport tracker.webp"
+                                alt="Logo Sport Tracker"
+                                class="w-full h-full object-contain"
+                                onerror="handleTrackerBarLogoError(this)"
+                            >
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 bg-navy-950 px-3 py-1 rounded-lg border border-white/5">
+                            loeil-du-club-sport-tracker.base44.app
+                        </span>
+                    </div>
+
+                    <!-- Sélecteur de vue + Onglets Sports -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex p-1 rounded-xl bg-navy-950 border border-white/10">
+                            <button type="button" id="view-video-btn" onclick="switchDemoView('video')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-navy-950 transition-all flex items-center gap-1.5">
+                                <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                                <span>Aperçu Match</span>
+                            </button>
+                            <button type="button" id="view-tactic-btn" onclick="switchDemoView('tactic')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                                <span>Schéma Tactique</span>
+                            </button>
+                        </div>
+
+                        <div id="sport-tabs-group" class="hidden flex-wrap items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-white/10">
+                            <button id="tab-rugby" onclick="switchSport('rugby')" class="sport-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition-all">Rugby</button>
+                            <button id="tab-football" onclick="switchSport('football')" class="sport-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Football</button>
+                            <button id="tab-basketball" onclick="switchSport('basketball')" class="sport-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Basketball</button>
+                            <button id="tab-handball" onclick="switchSport('handball')" class="sport-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all">Handball</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Zone Visuelle Principale (7 colonnes) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- VUE 1 : APERÇU MATCH RUGBY DIRECT -->
+                        <div id="demo-video-container" class="space-y-3">
+                            <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 bg-navy-950 shadow-inner">
+                                <img
+                                    id="rugby-capture-img"
+                                    src="Screenshot from 2026-12-01 14-26-46.jpg"
+                                    alt="Capture d'écran d'un match de rugby dans Sport Tracker"
+                                    class="w-full h-full object-cover bg-navy-950"
+                                    onload="handleRugbyImageLoad()"
+                                    onerror="handleRugbyImageError(this)"
+                                >
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-950/90 p-3.5 rounded-2xl border border-white/10">
+                                <div class="flex items-center gap-2 text-xs text-slate-300">
+                                    <i data-lucide="film" class="w-4 h-4 text-amber-400"></i>
+                                    <span id="rugby-capture-status">Capture match • <code class="text-amber-300">Screenshot from 2026-12-01 14-26-46.jpg</code></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="switchDemoView('tactic')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 font-bold text-xs transition-all flex items-center gap-1.5">
+                                        <span>Schéma tactique →</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- VUE 2 : TERRAIN TACTIQUE INTERACTIF MULTI-SPORTS -->
+                        <div id="demo-tactic-container" class="hidden space-y-4">
+                            <div class="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 bg-navy-950 shadow-inner">
+                                <div id="pitch-svg-container" class="w-full h-full"></div>
+                                <div id="players-layer" class="absolute inset-0 pointer-events-none"></div>
+                                <div class="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-navy-950/80 backdrop-blur-md border border-white/10 text-xs font-semibold text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                    <span id="sim-match-title">J14 • Seniors A vs RC Val de Saône</span>
+                                </div>
+                                <div class="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-navy-950/80 backdrop-blur-md border border-white/10 text-xs font-mono text-amber-400">
+                                    <span id="sim-clock">08:10.7 / 105:01</span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-950/80 p-3 rounded-2xl border border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <button onclick="animateTactic()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs flex items-center gap-1.5 transition-all">
+                                        <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                        <span>Animer la combinaison</span>
+                                    </button>
+                                    <button onclick="resetTactic()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 font-medium text-xs flex items-center gap-1.5 transition-all">
+                                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                        <span>Replacer</span>
+                                    </button>
+                                </div>
+                                <span class="text-[11px] text-slate-400">Terrains multi-sports & mouvements animés</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panneau de Marquage Rapide & Journal en Direct (5 colonnes) -->
+                    <div class="lg:col-span-5 bg-navy-950/90 rounded-2xl p-5 border border-white/10 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Marquage Direct (Touches 1 à 4)</span>
+                                <span class="text-[11px] text-slate-400" id="sim-event-count">3 séquences marquées</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4">Cliquez sur une action ou appuyez sur <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-slate-200 font-mono">1</kbd> à <kbd class="px-1.5 py-0.5 bg-white/10 rounded text-slate-200 font-mono">4</kbd> pour horodater la vidéo :</p>
+
+                            <div id="tag-buttons-container" class="grid grid-cols-2 gap-2 mb-5"></div>
+
+                            <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center justify-between">
+                                <span>Chronologie des actions</span>
+                                <span class="text-[10px] text-emerald-400">Synchronisé vidéo</span>
+                            </div>
+                            <div id="tag-log" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs"></div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-[11px] text-slate-400">Export rapport de match</span>
+                            <button onclick="simulatePdfExport()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                                <span>Générer PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille des 6 modules fonctionnels Sport Tracker -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Analyse Vidéo & Marquage Rapide</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Marquez vos temps forts en direct ou après match grâce aux boutons personnalisés et raccourcis clavier pour découper vos séquences en quelques minutes.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Schémas Tactiques & Lancements</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Créez vos combinaisons sur terrains adaptés (Rugby, Foot, Basket, Hand) avec déplacements animés image par image pour préparer vos causeries.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Statistiques Collectives & Joueurs</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Suivez automatiquement les indicateurs clés de performance de l'équipe et les données individuelles match après match sur toute la saison.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="users-round" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Effectifs & Compositions d'Équipe</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Gérez vos groupes, postes, disponibilités, feuilles de match et temps de jeu pour équilibrer vos rotations tout au long de l'année.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Calendrier & Planification Staff</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Centralisez entraînements, matchs, convocations et séances vidéo afin que tout le staff et les joueurs disposent des mêmes informations.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border-amber-500/15 reveal">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Rapports PDF & Exports Match</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Générez en un clic des rapports PDF, CSV, EDL et montages vidéo regroupant statistiques, séquences clés et schémas tactiques.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bandeau accès direct Sport Tracker -->
+            <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-amber-500/15 via-navy-900 to-navy-900 border border-amber-500/30 flex flex-col lg:flex-row items-center justify-between gap-6 reveal">
+                <div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-1">Prêt à tester Sport Tracker avec votre équipe ?</h3>
+                    <p class="text-slate-300 text-sm">Accédez directement à l'application en ligne ou consultez nos formules Bêta, Équipe et Club.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-sm transition-all text-center flex items-center justify-center gap-2">
+                        <span>Lancer l'application</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#tarifs" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition-all text-center">
+                        Voir les formules Sport Tracker
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ESPACE TARIFS (DEUX UNIVERS SÉPARÉS) ==================== -->
+    <section id="tarifs" class="py-24 lg:py-32 bg-navy-900 border-t border-white/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-200 text-xs font-bold uppercase tracking-wider mb-4">
+                    <i data-lucide="tag" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Transparence & Adaptabilité Sport Amateur</span>
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mb-4">
+                    Espace <span class="text-emerald-400">Tarifs</span> & <span class="text-amber-400">Formules</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                    Deux grilles distinctes conçues pour respecter les budgets associatifs : l'accompagnement humain du <strong class="text-emerald-400">Consulting Club</strong> et les abonnements modulables de <strong class="text-amber-400">Sport Tracker</strong>.
+                </p>
+            </div>
+
+            <!-- 1. FORMULES CONSULTING SPORTIF & ADMINISTRATIF -->
+            <div class="mb-20 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-8 border-b border-emerald-500/30">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 block mb-1">Univers 01 • Accompagnement Associations</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Offres Consulting Sportif & Administratif</h3>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold w-fit">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>Devis adaptés aux budgets associatifs & subventions</span>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-3xl p-7 sm:p-8 border-emerald-500/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Point de départ</span>
+                                <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Diagnostic & Audit Club</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Un état des lieux clair, objectif et opérationnel pour identifier les priorités d'organisation, de gouvernance ou de structuration sportive.
+                            </p>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-emerald-500/20 mb-6">
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
+                                <span class="font-display font-extrabold text-2xl text-white">Sur devis modulable</span>
+                                <span class="text-xs text-slate-400 block mt-0.5">Forfait ajusté à la taille et aux enjeux du club</span>
+                            </div>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Entretiens dirigeants, éducateurs & bénévoles clés</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Analyse du fonctionnement administratif et sportif</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Restitution écrite + feuille de route priorisée</span></li>
+                            </ul>
+                        </div>
+
+                        <button onclick="selectOfferForContact('consulting', 'Diagnostic & Audit Club')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
+                            Demander un devis Diagnostic
+                        </button>
+                    </div>
+
+                    <div class="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-emerald-950/60 to-navy-950 border-2 border-emerald-400 shadow-xl shadow-emerald-950/50 flex flex-col justify-between relative">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-emerald-400 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider shadow">
+                            Le plus demandé par les clubs
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4 mt-1">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Mission ciblée</span>
+                                <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Accompagnement Projet & Structuration</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Construction concrète de votre projet sportif & associatif, organigramme bénévole, dossiers partenaires/subventions ou structuration technique.
+                            </p>
+
+                            <div class="p-4 rounded-2xl bg-navy-900/90 border border-emerald-400/30 mb-6">
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
+                                <span class="font-display font-extrabold text-2xl text-white">Formule adaptée au budget</span>
+                                <span class="text-xs text-slate-400 block mt-0.5">Devis clair selon le périmètre et le nombre de séances</span>
+                            </div>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-slate-100 mb-8">
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Rédaction du projet club ou réorganisation des pôles</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Création des supports (fiches missions, plaquettes, dossiers)</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Présence terrain / réunions bureau + suivi des livrables</span></li>
+                            </ul>
+                        </div>
+
+                        <button onclick="selectOfferForContact('consulting', 'Accompagnement Projet & Structuration')" class="w-full py-4 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-navy-950 font-extrabold text-sm transition-all text-center shadow-lg shadow-emerald-500/20">
+                            Construire cette mission avec vous
+                        </button>
+                    </div>
+
+                    <div class="glass-card rounded-3xl p-7 sm:p-8 border-emerald-500/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">Saison complète</span>
+                                <i data-lucide="calendar-range" class="w-5 h-5 text-emerald-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-2">Suivi Annuel / Sur Mesure</h4>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Un appui continu tout au long de la saison pour sécuriser la gouvernance, l'administratif, l'encadrement technique et les temps forts du club.
+                            </p>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-emerald-500/20 mb-6">
+                                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block">Tarification</span>
+                                <span class="font-display font-extrabold text-2xl text-white">Sur devis saisonnier</span>
+                                <span class="text-xs text-slate-400 block mt-0.5">Échelonnement et périmètre calibrés selon vos moyens</span>
+                            </div>
+
+                            <ul class="space-y-3 text-xs sm:text-sm text-slate-200 mb-8">
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Points réguliers bureau & coordination du projet saison</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Appui sur subventions, labellisations & partenariats</span></li>
+                                <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Accompagnement terrain des éducateurs et dirigeants</span></li>
+                            </ul>
+                        </div>
+
+                        <button onclick="selectOfferForContact('consulting', 'Suivi Annuel / Sur Mesure')" class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-navy-950 border border-emerald-500/40 font-extrabold text-sm transition-all text-center">
+                            Demander un suivi saisonnier
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FORMULES PLATEFORME SPORT TRACKER -->
+            <div class="reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 mb-8 border-b border-amber-500/30">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 block mb-1">Univers 02 • Plateforme Multi-Sports</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Offres Sport Tracker</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                            Tarifs indicatifs transparents • Codes promo et accès direct sur <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300">loeil-du-club-sport-tracker.base44.app</a>
+                        </p>
+                    </div>
+
+                    <div class="inline-flex items-center p-1 rounded-2xl bg-navy-950 border border-amber-500/30 self-start md:self-auto" role="group" aria-label="Périodicité Sport Tracker">
+                        <button type="button" id="billing-monthly" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-navy-950 transition-all">
+                            Mensuel
+                        </button>
+                        <button type="button" id="billing-annual" onclick="setBillingCycle('annual')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+                            <span>Annuel</span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px]">2 mois offerts</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="st-pricing-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Bêta (20 € paiement unique) -->
+                    <div id="st-beta-card" class="glass-card rounded-3xl p-6 sm:p-7 border-amber-500/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold">Accès découverte</span>
+                                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-1">Bêta</h4>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">Découvrir l'analyse vidéo à petit prix.</p>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-amber-500/20 mb-5">
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    <span class="font-display font-extrabold text-3xl text-white">20 €</span>
+                                    <span class="text-xs font-semibold text-amber-300">paiement unique</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 block mt-1">Hors taxes, TVA calculée au paiement.</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-200 mb-7">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Jusqu'à 5 matchs et 5 vidéos</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Analyse vidéo et codage des actions</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Calendrier et feuille de présence</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Marqueurs standards, sans personnalisation ni cartographie du terrain</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Statistiques, rapports et exports à débloquer</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-navy-950 border border-amber-500/40 font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                                <span>Acheter l'accès</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="selectOfferForContact('sport-tracker', 'Sport Tracker — Offre Bêta (20 € paiement unique)')" class="w-full py-2 px-3 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-amber-300 transition-colors text-center">
+                                Une question ? Nous contacter
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Équipe Essentiel / Team Essential (40 €/mois ou 400 €/an) -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 border-amber-500/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold">1 équipe • Team Essential</span>
+                                <i data-lucide="sliders" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-1">Équipe Essentiel</h4>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">Une équipe, tous les modules.</p>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-amber-500/20 mb-5">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="st-essential-price" class="font-display font-extrabold text-3xl text-white">40 €/mois</span>
+                                    <span id="st-essential-period" class="text-xs text-slate-300 font-semibold">ou 400 €/an</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 block mt-1">Hors taxes, TVA calculée au paiement.</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-200 mb-7">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Jusqu'à 10 matchs</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>1 équipe</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Marqueurs personnalisables et cartographie du terrain</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Statistiques en direct, rapports et exports PDF, CSV, EDL, MP4</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Calendrier, présences, documents et espace staff</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Comptes joueurs en lecture seule</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-navy-950 border border-amber-500/40 font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                                <span>S'abonner</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="selectOfferForContact('sport-tracker', 'Sport Tracker — Équipe Essentiel (Team Essential)')" class="w-full py-2 px-3 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-amber-300 transition-colors text-center">
+                                Demander une démo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Équipe Illimité / Team Unlimited (55 €/mois ou 550 €/an) -->
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 border-amber-500/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold">1 équipe • Team Unlimited</span>
+                                <i data-lucide="infinity" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-1">Équipe Illimité</h4>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5">Matchs illimités pour une équipe.</p>
+
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-amber-500/20 mb-5">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="st-unlimited-price" class="font-display font-extrabold text-3xl text-white">55 €/mois</span>
+                                    <span id="st-unlimited-period" class="text-xs text-slate-300 font-semibold">ou 550 €/an</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 block mt-1">Hors taxes, TVA calculée au paiement.</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-200 mb-7">
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Matchs illimités</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>1 équipe</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Tous les modules de l'offre Essentiel</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Exports et montages sans limite</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-navy-950 border border-amber-500/40 font-extrabold text-sm transition-all flex items-center justify-center gap-2">
+                                <span>S'abonner</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="selectOfferForContact('sport-tracker', 'Sport Tracker — Équipe Illimité (Team Unlimited)')" class="w-full py-2 px-3 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-amber-300 transition-colors text-center">
+                                Demander une démo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Club (65 €/mois ou 650 €/an) -->
+                    <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-b from-amber-950/50 to-navy-950 border-2 border-amber-400 shadow-xl shadow-amber-950/40 flex flex-col justify-between relative">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-navy-950 text-[11px] font-extrabold uppercase tracking-wider shadow whitespace-nowrap">
+                            ✨ Le plus complet
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3 mt-1">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Multi-équipes</span>
+                                <i data-lucide="building-2" class="w-5 h-5 text-amber-400"></i>
+                            </div>
+                            <h4 class="font-display font-bold text-xl text-white mb-1">Club</h4>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">Tout le club, plusieurs équipes.</p>
+
+                            <div class="p-4 rounded-2xl bg-navy-900/90 border border-amber-400/30 mb-5">
+                                <div class="flex items-baseline gap-1.5">
+                                    <span id="st-club-price" class="font-display font-extrabold text-3xl text-white">65 €/mois</span>
+                                    <span id="st-club-period" class="text-xs text-slate-300 font-semibold">ou 650 €/an</span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 block mt-1">Hors taxes, TVA calculée au paiement.</span>
+                            </div>
+
+                            <ul class="space-y-2.5 text-xs text-slate-100 mb-7">
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Matchs et équipes illimités</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Espace club complet</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Compositions et feuilles de match illimitées</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Gestion du staff et des accès joueurs</span></li>
+                                <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>Facturation centralisée pour le club</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="space-y-2">
+                            <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                                <span>Choisir l'offre Club</span>
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="selectOfferForContact('sport-tracker', 'Sport Tracker — Offre Club')" class="w-full py-2 px-3 rounded-xl text-[11px] font-semibold text-amber-300 hover:text-white transition-colors text-center">
+                                Accompagnement déploiement club
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION APPROCHE TERRAIN (10 ANS D'EXPÉRIENCE) ==================== -->
+    <section id="approche-terrain" class="py-20 lg:py-28 bg-navy-900/70 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div class="glass-card rounded-3xl p-8 border border-white/10 relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-navy-800 border border-emerald-400/40 flex items-center justify-center font-display font-extrabold text-2xl text-white shadow-lg">
+                                AB
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-2xl text-white">Antoine Bouvier</h3>
+                                <p class="text-emerald-400 text-sm font-medium">Fondateur de L'Œil du Club</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6 italic border-l-2 border-emerald-500 pl-4">
+                            « Après 10 ans passés au bord des terrains et dans les coulisses des associations sportives, je connais le quotidien réel des clubs amateurs : le manque de temps des bénévoles, les budgets serrés et le besoin d'outils simples qui fonctionnent vraiment. »
+                        </p>
+
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10 text-center">
+                            <div class="p-3 rounded-2xl bg-navy-950/60">
+                                <span class="font-display font-extrabold text-2xl text-emerald-400 block">10 ans</span>
+                                <span class="text-[11px] text-slate-400">Sur le terrain</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-navy-950/60">
+                                <span class="font-display font-extrabold text-2xl text-white block">100%</span>
+                                <span class="text-[11px] text-slate-400">Sport amateur</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-navy-950/60">
+                                <span class="font-display font-extrabold text-2xl text-amber-400 block">4 sports</span>
+                                <span class="text-[11px] text-slate-400">Sur Sport Tracker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider mb-4">
+                        <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        <span>Une approche née du vécu</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-6">
+                        10 ans d'expérience sur le terrain au service du <span class="text-emerald-400">sport amateur</span>
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed mb-8">
+                        Pas de théorie déconnectée des réalités : chaque mission de conseil et chaque fonctionnalité de <strong class="text-amber-400">Sport Tracker</strong> sont nées d'une connaissance intime du milieu associatif, de ses contraintes quotidiennes (bénévolat, budget, organisation) et de ses véritables besoins.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Compréhension des contraintes du bénévolat</h4>
+                                <p class="text-sm text-slate-400">Des méthodes concrètes et rapides à mettre en place pour des dirigeants et éducateurs qui donnent déjà beaucoup de leur temps personnel.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Respect des réalités budgétaires des clubs</h4>
+                                <p class="text-sm text-slate-400">Des solutions accessibles, pragmatiques et rentables qui aident le club à structurer ses ressources sans alourdir ses charges.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="target" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Des outils conçus par un homme de terrain</h4>
+                                <p class="text-sm text-slate-400">Sur le banc de touche comme en réunion de bureau, chaque proposition répond à un problème vécu et testé en conditions réelles.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION CONTACT ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-navy-950 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-bold uppercase tracking-wider mb-4">
+                                <i data-lucide="send" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Contact Direct</span>
+                            </div>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
+                                Quel pôle vous intéresse ?
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">
+                                Sélectionnez directement l'activité concernée par votre demande : l'accompagnement <strong class="text-emerald-400">Consulting Club</strong> ou la plateforme <strong class="text-amber-400">Sport Tracker</strong>. Réponse garantie sous 24 heures.
+                            </p>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-center gap-3.5 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Interlocuteur unique</span>
+                                        <span class="font-semibold text-white">Antoine Bouvier — Fondateur</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Interventions Consulting</span>
+                                        <span class="font-semibold text-white">En club (déplacements) ou à distance</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5 text-slate-300">
+                                    <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-amber-400 shrink-0">
+                                        <i data-lucide="globe" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Accès direct Sport Tracker</span>
+                                        <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-400 hover:underline">
+                                            loeil-du-club-sport-tracker.base44.app
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <p class="text-xs text-slate-400">
+                                Deux pôles indépendants, un même engagement : faire grandir le sport amateur.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">Choisissez le pôle concerné *</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="subject" value="consulting" class="peer sr-only" checked>
+                                        <div class="p-4 rounded-2xl bg-navy-900 border-2 border-white/10 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition-all">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <span class="text-sm font-extrabold text-white">Consulting Club</span>
+                                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                            </div>
+                                            <span class="text-xs text-slate-400 block">Accompagnement sportif, administratif & gouvernance</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="subject" value="sport-tracker" class="peer sr-only">
+                                        <div class="p-4 rounded-2xl bg-navy-900 border-2 border-white/10 peer-checked:border-amber-400 peer-checked:bg-amber-500/10 transition-all">
+                                            <div class="flex items-center justify-between mb-1">
+                                                <span class="text-sm font-extrabold text-white">Sport Tracker</span>
+                                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                            </div>
+                                            <span class="text-xs text-slate-400 block">Application vidéo, tactique, effectifs & rapports PDF</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium text-slate-300 mb-1.5">Nom & Prénom *</label>
+                                    <input type="text" id="name" required placeholder="Ex : Jean Dupont" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="club" class="block text-xs font-medium text-slate-300 mb-1.5">Club / Structure & Rôle *</label>
+                                    <input type="text" id="club" required placeholder="Ex : Président ou Entraîneur - Club" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email" class="block text-xs font-medium text-slate-300 mb-1.5">Adresse e-mail *</label>
+                                    <input type="email" id="email" required placeholder="contact@monclub.fr" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="sport" class="block text-xs font-medium text-slate-300 mb-1.5">Discipline sportive</label>
+                                    <select id="sport" class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition-colors">
+                                        <option value="Rugby">Rugby</option>
+                                        <option value="Football">Football</option>
+                                        <option value="Basketball">Basketball</option>
+                                        <option value="Handball">Handball</option>
+                                        <option value="Autre discipline">Autre discipline</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-medium text-slate-300 mb-1.5">Votre demande *</label>
+                                <textarea id="message" rows="4" required placeholder="Précisez votre besoin (audit, projet de club, gouvernance, recherche de financements, ou démonstration de Sport Tracker)..." class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:from-emerald-400 hover:to-emerald-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                                <span>Envoyer ma demande</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <footer class="bg-navy-950 border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden border border-white/20">
+                        <img
+                            src="logo oeil du club.png"
+                            alt="Logo L'Œil du Club"
+                            class="w-full h-full object-contain"
+                            onerror="handleBrandLogoError(this)"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-white text-base">L'ŒIL DU CLUB</span>
+                        <span class="text-xs text-slate-500 block">Antoine Bouvier • Consulting Club & Sport Tracker</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+                    <a href="#consulting" class="hover:text-emerald-400 transition-colors">Pôle Consulting</a>
+                    <a href="#sport-tracker" class="hover:text-amber-400 transition-colors">Pôle Sport Tracker</a>
+                    <a href="#tarifs" class="hover:text-white transition-colors">Tarifs</a>
+                    <a href="#approche-terrain" class="hover:text-white transition-colors">10 ans de terrain</a>
+                    <a href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Accès Sport Tracker ↗</a>
+                </div>
+
+                <div class="text-xs text-slate-500">
+                    © <span id="year"></span> L'Œil du Club. Tous droits réservés.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FENÊTRE MODALE ==================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/15 shadow-2xl transform transition-all">
+            <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+                <i data-lucide="check-circle" class="w-6 h-6"></i>
+            </div>
+            <h3 id="modal-title" class="font-display font-bold text-xl text-white mb-2">Demande envoyée !</h3>
+            <p id="modal-body" class="text-slate-300 text-sm leading-relaxed mb-6">
+                Merci pour votre message. Antoine Bouvier reviendra vers vous très rapidement.
+            </p>
+            <div class="flex justify-end gap-3">
+                <a id="modal-extra-link" href="https://loeil-du-club-sport-tracker.base44.app" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 text-navy-950 font-bold text-xs">
+                    Ouvrir Sport Tracker ↗
+                </a>
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-colors">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIF ==================== -->
+    <script>
+        try {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        } catch (err) {
+            console.warn('Erreur initialisation icônes Lucide :', err);
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Chaîne de repli pour le logo principal de marque (en-tête et pied de page)
+        const BRAND_LOGO_CANDIDATES = [
+            'logo oeil du club.png',
+            './logo%20oeil%20du%20club.png',
+            'ChatGPT Image Jul 17, 2026, 01_25_29 PM.png',
+            './ChatGPT%20Image%20Jul%2017,%202026,%2001_25_29%20PM.png',
+            'photo site .png',
+            'Screenshot from 2026-12-01 14-04-24.jpg',
+            'Screenshot from 2026-12-01 14-26-46.jpg'
+        ];
+
+        function handleBrandLogoError(imgElement) {
+            if (!imgElement) return;
+            try {
+                const step = parseInt(imgElement.dataset.brandStep || '0', 10);
+                const nextStep = step + 1;
+                if (nextStep < BRAND_LOGO_CANDIDATES.length) {
+                    imgElement.dataset.brandStep = String(nextStep);
+                    imgElement.src = BRAND_LOGO_CANDIDATES[nextStep];
+                }
+            } catch (err) {
+                console.warn('Erreur chargement logo marque :', err);
+            }
+        }
+
+        // Repli pour le logo Sport Tracker dans la barre supérieure
+        function handleTrackerBarLogoError(imgElement) {
+            if (!imgElement) return;
+            try {
+                const candidates = [
+                    'logo sport tracker.webp',
+                    './logo%20sport%20tracker.webp',
+                    'logo oeil du club.png',
+                    './logo%20oeil%20du%20club.png'
+                ];
+                const step = parseInt(imgElement.dataset.barLogoStep || '0', 10);
+                const nextStep = step + 1;
+                if (nextStep < candidates.length) {
+                    imgElement.dataset.barLogoStep = String(nextStep);
+                    imgElement.src = candidates[nextStep];
+                }
+            } catch (err) {
+                console.warn('Erreur chargement logo Sport Tracker :', err);
+            }
+        }
+
+        // Chaîne de repli directe pour la photo de match de rugby (sans boutons d'upload ni dessins de secours)
+        const RUGBY_MATCH_CANDIDATES = [
+            'Screenshot from 2026-12-01 14-26-46.jpg',
+            'photo site .png',
+            'Screenshot from 2026-12-01 14-04-24.jpg'
+        ];
+
+        function handleRugbyImageLoad() {
+            const img = document.getElementById('rugby-capture-img');
+            const status = document.getElementById('rugby-capture-status');
+            const fileName = img && img.currentSrc
+                ? decodeURIComponent(img.currentSrc.split('/').pop().split('?')[0])
+                : 'Screenshot from 2026-12-01 14-26-46.jpg';
+
+            if (status) {
+                status.innerHTML = `Capture match • <code class="text-amber-300">${fileName}</code>`;
+            }
+        }
+
+        function handleRugbyImageError(imgElement) {
+            const img = imgElement || document.getElementById('rugby-capture-img');
+            const status = document.getElementById('rugby-capture-status');
+
+            try {
+                if (img) {
+                    const currentStep = parseInt(img.dataset.matchStep || '0', 10);
+                    const nextStep = currentStep + 1;
+                    if (nextStep < RUGBY_MATCH_CANDIDATES.length) {
+                        img.dataset.matchStep = String(nextStep);
+                        img.src = RUGBY_MATCH_CANDIDATES[nextStep];
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn('Erreur chargement capture match :', err);
+            }
+
+            if (status) {
+                status.innerHTML = `Capture match • <code class="text-amber-300">Screenshot from 2026-12-01 14-26-46.jpg</code>`;
+            }
+        }
+
+        // Données multi-sports pour l'outil interactif Sport Tracker
+        const sportsData = {
+            rugby: {
+                matchTitle: "J14 • Seniors A vs RC Val de Saône — Analyse Vidéo",
+                clock: "08:10.7 / 105:01",
+                tags: [
+                    { key: "1", label: "⚡ Franchissement NOUS", color: "emerald" },
+                    { key: "2", label: "Touche gagnée", color: "amber" },
+                    { key: "3", label: "Mêlée dominante", color: "emerald" },
+                    { key: "4", label: "Plaquage offensif", color: "sky" }
+                ],
+                initialLogs: [
+                    { time: "08:04", event: "⚡ Franchissement NOUS — Cassure ligne médiane", type: "emerald" },
+                    { time: "14:45", event: "Touche gagnée sur lancer adverse (22m)", type: "amber" },
+                    { time: "21:03", event: "Mêlée dominante — Pénalité obtenue", type: "emerald" }
+                ],
+                pitchSvg: `
+                    <svg viewBox="0 0 800 450" class="w-full h-full" preserveAspectRatio="none">
+                        <rect width="800" height="450" fill="#064e3b"/>
+                        <rect x="80" y="0" width="80" height="450" fill="#065f46" opacity="0.4"/>
+                        <rect x="240" y="0" width="80" height="450" fill="#065f46" opacity="0.4"/>
+                        <rect x="400" y="0" width="80" height="450" fill="#065f46" opacity="0.4"/>
+                        <rect x="560" y="0" width="80" height="450" fill="#065f46" opacity="0.4"/>
+                        <rect x="30" y="25" width="740" height="400" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+                        <line x1="90" y1="25" x2="90" y2="425" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+                        <line x1="710" y1="25" x2="710" y2="425" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+                        <line x1="220" y1="25" x2="220" y2="425" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+                        <line x1="580" y1="25" x2="580" y2="425" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+                        <line x1="400" y1="25" x2="400" y2="425" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+                        <line x1="330" y1="25" x2="330" y2="425" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="8,8"/>
+                        <line x1="470" y1="25" x2="470" y2="425" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="8,8"/>
+                    </svg>
+                `,
+                playersStart: [
+                    { num: "9", x: 32, y: 48, team: "home" },
+                    { num: "10", x: 42, y: 60, team: "home" },
+                    { num: "12", x: 50, y: 72, team: "home" },
+                    { num: "13", x: 56, y: 84, team: "home" },
+                    { num: "15", x: 46, y: 40, team: "home" },
+                    { num: "6", x: 45, y: 48, team: "away" },
+                    { num: "10", x: 55, y: 60, team: "away" },
+                    { num: "12", x: 62, y: 74, team: "away" }
+                ],
+                playersEnd: [
+                    { num: "9", x: 42, y: 48, team: "home" },
+                    { num: "10", x: 54, y: 55, team: "home" },
+                    { num: "12", x: 64, y: 62, team: "home" },
+                    { num: "13", x: 74, y: 76, team: "home" },
+                    { num: "15", x: 68, y: 44, team: "home" },
+                    { num: "6", x: 48, y: 52, team: "away" },
+                    { num: "10", x: 58, y: 66, team: "away" },
+                    { num: "12", x: 65, y: 80, team: "away" }
+                ]
+            },
+            football: {
+                matchTitle: "R2 • Équipe 1 vs AS Beaune",
+                clock: "58:40",
+                tags: [
+                    { key: "1", label: "Transition offensive", color: "emerald" },
+                    { key: "2", label: "Pressing haut réussi", color: "amber" },
+                    { key: "3", label: "Tir cadré / But", color: "emerald" },
+                    { key: "4", label: "Corner / Coup franc", color: "sky" }
+                ],
+                initialLogs: [
+                    { time: "19:10", event: "Récupération haute + passe verticale entre les lignes", type: "amber" },
+                    { time: "37:22", event: "Centre en retrait depuis le couloir droit", type: "emerald" },
+                    { time: "54:05", event: "Combinaison sur corner premier poteau", type: "sky" }
+                ],
+                pitchSvg: `
+                    <svg viewBox="0 0 800 450" class="w-full h-full" preserveAspectRatio="none">
+                        <rect width="800" height="450" fill="#064e3b"/>
+                        <rect x="30" y="25" width="740" height="400" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5"/>
+                        <line x1="400" y1="25" x2="400" y2="425" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                        <circle cx="400" cy="225" r="55" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                        <rect x="30" y="115" width="110" height="220" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                        <rect x="660" y="115" width="110" height="220" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2"/>
+                    </svg>
+                `,
+                playersStart: [
+                    { num: "6", x: 38, y: 50, team: "home" },
+                    { num: "8", x: 48, y: 35, team: "home" },
+                    { num: "10", x: 55, y: 55, team: "home" },
+                    { num: "7", x: 58, y: 20, team: "home" },
+                    { num: "9", x: 66, y: 48, team: "home" },
+                    { num: "4", x: 72, y: 42, team: "away" },
+                    { num: "5", x: 72, y: 58, team: "away" }
+                ],
+                playersEnd: [
+                    { num: "6", x: 45, y: 50, team: "home" },
+                    { num: "8", x: 62, y: 32, team: "home" },
+                    { num: "10", x: 68, y: 55, team: "home" },
+                    { num: "7", x: 78, y: 24, team: "home" },
+                    { num: "9", x: 80, y: 48, team: "home" },
+                    { num: "4", x: 76, y: 36, team: "away" },
+                    { num: "5", x: 76, y: 56, team: "away" }
+                ]
+            },
+            basketball: {
+                matchTitle: "PNM • BC Dijonnais vs Élan Chalon B",
+                clock: "Q3 • 04:12",
+                tags: [
+                    { key: "1", label: "Pick & Roll central", color: "amber" },
+                    { key: "2", label: "Tir 3 pts ouvert", color: "emerald" },
+                    { key: "3", label: "Contre-attaque", color: "emerald" },
+                    { key: "4", label: "Rebond défensif", color: "sky" }
+                ],
+                initialLogs: [
+                    { time: "Q1 06:40", event: "Pick & Roll axe — Passe lobée au pivot", type: "amber" },
+                    { time: "Q2 02:15", event: "Renversement rapide aile opposée -> Tir 3 pts", type: "emerald" }
+                ],
+                pitchSvg: `
+                    <svg viewBox="0 0 800 450" class="w-full h-full" preserveAspectRatio="none">
+                        <rect width="800" height="450" fill="#78350f"/>
+                        <rect x="30" y="25" width="740" height="400" fill="#92400e" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+                        <line x1="400" y1="25" x2="400" y2="425" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <circle cx="400" cy="225" r="50" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <rect x="30" y="155" width="130" height="140" fill="rgba(245,158,11,0.2)" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <rect x="640" y="155" width="130" height="140" fill="rgba(245,158,11,0.2)" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 30 65 Q 240 225 30 385" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 770 65 Q 560 225 770 385" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                    </svg>
+                `,
+                playersStart: [
+                    { num: "1", x: 56, y: 50, team: "home" },
+                    { num: "2", x: 64, y: 20, team: "home" },
+                    { num: "3", x: 68, y: 82, team: "home" },
+                    { num: "4", x: 76, y: 35, team: "home" },
+                    { num: "5", x: 66, y: 52, team: "home" },
+                    { num: "5", x: 74, y: 50, team: "away" }
+                ],
+                playersEnd: [
+                    { num: "1", x: 68, y: 42, team: "home" },
+                    { num: "2", x: 74, y: 18, team: "home" },
+                    { num: "3", x: 76, y: 84, team: "home" },
+                    { num: "4", x: 82, y: 30, team: "home" },
+                    { num: "5", x: 82, y: 54, team: "home" },
+                    { num: "5", x: 78, y: 46, team: "away" }
+                ]
+            },
+            handball: {
+                matchTitle: "N3 • HB Club vs Besançon",
+                clock: "41:09",
+                tags: [
+                    { key: "1", label: "Croisé arrière-demi", color: "amber" },
+                    { key: "2", label: "Décalage ailier", color: "emerald" },
+                    { key: "3", label: "Arrêt gardien + relance", color: "sky" },
+                    { key: "4", label: "Relation pivot", color: "emerald" }
+                ],
+                initialLogs: [
+                    { time: "12:30", event: "Croisé demi-centre / arrière gauche -> Tir 9m", type: "amber" },
+                    { time: "34:18", event: "Renversement rapide jusqu'à l'ailier droit", type: "emerald" }
+                ],
+                pitchSvg: `
+                    <svg viewBox="0 0 800 450" class="w-full h-full" preserveAspectRatio="none">
+                        <rect width="800" height="450" fill="#1e3a8a"/>
+                        <rect x="30" y="25" width="740" height="400" fill="#1d4ed8" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+                        <line x1="400" y1="25" x2="400" y2="425" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 30 95 A 130 130 0 0 1 30 355" fill="rgba(245,158,11,0.25)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <path d="M 770 95 A 130 130 0 0 0 770 355" fill="rgba(245,158,11,0.25)" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                        <path d="M 30 55 A 175 175 0 0 1 30 395" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-dasharray="8,8"/>
+                        <path d="M 770 55 A 175 175 0 0 0 770 395" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-dasharray="8,8"/>
+                    </svg>
+                `,
+                playersStart: [
+                    { num: "DC", x: 56, y: 50, team: "home" },
+                    { num: "ARG", x: 60, y: 26, team: "home" },
+                    { num: "ARD", x: 60, y: 74, team: "home" },
+                    { num: "ALD", x: 78, y: 86, team: "home" },
+                    { num: "PIV", x: 74, y: 48, team: "home" },
+                    { num: "DEF", x: 76, y: 54, team: "away" }
+                ],
+                playersEnd: [
+                    { num: "DC", x: 64, y: 34, team: "home" },
+                    { num: "ARG", x: 66, y: 52, team: "home" },
+                    { num: "ARD", x: 70, y: 74, team: "home" },
+                    { num: "ALD", x: 84, y: 82, team: "home" },
+                    { num: "PIV", x: 76, y: 44, team: "home" },
+                    { num: "DEF", x: 78, y: 62, team: "away" }
+                ]
+            }
+        };
+
+        let currentSport = 'rugby';
+        let currentLogs = [];
+
+        function switchSport(sportKey) {
+            currentSport = sportKey;
+            const data = sportsData[sportKey];
+            currentLogs = [...data.initialLogs];
+
+            document.querySelectorAll('.sport-tab').forEach(btn => {
+                btn.className = "sport-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all";
+            });
+            const activeTab = document.getElementById(`tab-${sportKey}`);
+            if (activeTab) {
+                activeTab.className = "sport-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-navy-950 transition-all";
+            }
+
+            document.getElementById('sim-match-title').textContent = data.matchTitle;
+            document.getElementById('sim-clock').textContent = data.clock;
+
+            const tagContainer = document.getElementById('tag-buttons-container');
+            tagContainer.innerHTML = data.tags.map(tag => `
+                <button onclick="addTagEvent('${tag.label.replace(/'/g, "\\'")}', '${tag.color}')"
+                    class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-left text-xs font-medium text-slate-200 flex items-center justify-between gap-2 transition-all active:scale-95">
+                    <span class="truncate">${tag.label}</span>
+                    <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-navy-950 text-amber-400 rounded border border-amber-500/30 shrink-0">${tag.key}</kbd>
+                </button>
+            `).join('');
+
+            document.getElementById('pitch-svg-container').innerHTML = data.pitchSvg;
+            renderPlayers(data.playersStart);
+            renderLogs();
+        }
+
+        function switchDemoView(view) {
+            const videoContainer = document.getElementById('demo-video-container');
+            const tacticContainer = document.getElementById('demo-tactic-container');
+            const videoBtn = document.getElementById('view-video-btn');
+            const tacticBtn = document.getElementById('view-tactic-btn');
+            const sportTabsGroup = document.getElementById('sport-tabs-group');
+
+            if (view === 'video') {
+                videoContainer.classList.remove('hidden');
+                tacticContainer.classList.add('hidden');
+                sportTabsGroup.classList.add('hidden');
+                sportTabsGroup.classList.remove('flex');
+
+                videoBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-navy-950 transition-all flex items-center gap-1.5";
+                tacticBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5";
+            } else {
+                videoContainer.classList.add('hidden');
+                tacticContainer.classList.remove('hidden');
+                sportTabsGroup.classList.remove('hidden');
+                sportTabsGroup.classList.add('flex');
+
+                tacticBtn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-navy-950 transition-all flex items-center gap-1.5";
+                videoBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1.5";
+            }
+        }
+
+        function renderPlayers(players) {
+            const layer = document.getElementById('players-layer');
+            if (!layer) return;
+            layer.innerHTML = players.map(p => {
+                const bgClass = p.team === 'home'
+                    ? 'bg-emerald-500 text-navy-950 border-white'
+                    : 'bg-rose-500 text-white border-white/80';
+                return `
+                    <div class="tactical-token absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full ${bgClass} border-2 font-extrabold text-[10px] sm:text-xs flex items-center justify-center shadow-lg"
+                        style="left: ${p.x}%; top: ${p.y}%;">
+                        ${p.num}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLogs() {
+            const logEl = document.getElementById('tag-log');
+            const countEl = document.getElementById('sim-event-count');
+            if (!logEl) return;
+
+            if (countEl) {
+                countEl.textContent = `${currentLogs.length} séquence${currentLogs.length > 1 ? 's' : ''} marquée${currentLogs.length > 1 ? 's' : ''}`;
+            }
+
+            const badgeColors = {
+                emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+                amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                sky: 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+            };
+
+            logEl.innerHTML = currentLogs.map(item => {
+                const badgeClass = badgeColors[item.type] || badgeColors.amber;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-navy-900/90 border border-white/5">
+                        <span class="text-slate-200 truncate">${item.event}</span>
+                        <span class="px-2 py-0.5 rounded-md border text-[10px] font-mono font-bold shrink-0 ${badgeClass}">${item.time}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addTagEvent(label, color = 'amber') {
+            const mins = String(Math.floor(Math.random() * 75) + 5).padStart(2, '0');
+            const secs = String(Math.floor(Math.random() * 59)).padStart(2, '0');
+            currentLogs.unshift({
+                time: `${mins}:${secs}`,
+                event: label,
+                type: color
+            });
+            renderLogs();
+        }
+
+        function animateTactic() {
+            const data = sportsData[currentSport];
+            if (data && data.playersEnd) {
+                renderPlayers(data.playersEnd);
+            }
+        }
+
+        function resetTactic() {
+            const data = sportsData[currentSport];
+            if (data && data.playersStart) {
+                renderPlayers(data.playersStart);
+            }
+        }
+
+        function simulatePdfExport() {
+            openModal(
+                "Rapport PDF généré (Aperçu)",
+                `Le rapport de match (${sportsData[currentSport].matchTitle}) comprenant ${currentLogs.length} séquences marquées, statistiques et schémas tactiques est prêt sur Sport Tracker.`,
+                true
+            );
+        }
+
+        function openModal(title, body, showSportTrackerLink = false) {
+            const modal = document.getElementById('custom-modal');
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            const extraLink = document.getElementById('modal-extra-link');
+
+            if (!modal || !titleEl || !bodyEl) return;
+            titleEl.textContent = title;
+            bodyEl.textContent = body;
+
+            if (extraLink) {
+                if (showSportTrackerLink) {
+                    extraLink.classList.remove('hidden');
+                } else {
+                    extraLink.classList.add('hidden');
+                }
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Erreur rendu icônes modale :', err);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectContactSubject(subjectValue) {
+            const radio = document.querySelector(`input[name="subject"][value="${subjectValue}"]`);
+            if (radio) radio.checked = true;
+            const contactEl = document.getElementById('contact');
+            if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectOfferForContact(subjectValue, offerLabel) {
+            const radio = document.querySelector(`input[name="subject"][value="${subjectValue}"]`);
+            if (radio) radio.checked = true;
+            const messageEl = document.getElementById('message');
+            if (messageEl && !messageEl.value.trim()) {
+                messageEl.value = `Bonjour Antoine, je souhaite échanger au sujet de l'offre : ${offerLabel}.`;
+            }
+            const contactEl = document.getElementById('contact');
+            if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setBillingCycle(cycle) {
+            const monthlyBtn = document.getElementById('billing-monthly');
+            const annualBtn = document.getElementById('billing-annual');
+            const betaCard = document.getElementById('st-beta-card');
+            const pricingGrid = document.getElementById('st-pricing-grid');
+
+            if (cycle === 'annual') {
+                annualBtn.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-navy-950 transition-all flex items-center gap-1.5";
+                monthlyBtn.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all";
+
+                if (betaCard) betaCard.classList.add('hidden');
+                if (pricingGrid) {
+                    pricingGrid.classList.remove('lg:grid-cols-4');
+                    pricingGrid.classList.add('lg:grid-cols-3');
+                }
+
+                document.getElementById('st-essential-price').textContent = "400 €/an";
+                document.getElementById('st-essential-period').textContent = "(soit 40 €/mois)";
+
+                document.getElementById('st-unlimited-price').textContent = "550 €/an";
+                document.getElementById('st-unlimited-period').textContent = "(soit 55 €/mois)";
+
+                document.getElementById('st-club-price').textContent = "650 €/an";
+                document.getElementById('st-club-period').textContent = "(soit 65 €/mois)";
+            } else {
+                monthlyBtn.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500 text-navy-950 transition-all";
+                annualBtn.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5";
+
+                if (betaCard) betaCard.classList.remove('hidden');
+                if (pricingGrid) {
+                    pricingGrid.classList.remove('lg:grid-cols-3');
+                    pricingGrid.classList.add('lg:grid-cols-4');
+                }
+
+                document.getElementById('st-essential-price').textContent = "40 €/mois";
+                document.getElementById('st-essential-period').textContent = "ou 400 €/an";
+
+                document.getElementById('st-unlimited-price').textContent = "55 €/mois";
+                document.getElementById('st-unlimited-period').textContent = "ou 550 €/an";
+
+                document.getElementById('st-club-price').textContent = "65 €/mois";
+                document.getElementById('st-club-period').textContent = "ou 650 €/an";
+            }
+        }
+
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const subject = document.querySelector('input[name="subject"]:checked').value;
+                const subjectLabel = subject === 'sport-tracker' ? 'la plateforme Sport Tracker' : 'le pôle Consulting Sportif & Administratif';
+
+                openModal(
+                    `Merci ${name} !`,
+                    `Votre demande concernant ${subjectLabel} a bien été prise en compte. Antoine Bouvier vous recontactera sous 24 heures ouvrées.`,
+                    subject === 'sport-tracker'
+                );
+                this.reset();
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            const index = parseInt(e.key, 10) - 1;
+            const tags = sportsData[currentSport].tags;
+            if (index >= 0 && index < tags.length) {
+                addTagEvent(tags[index].label, tags[index].color);
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const img = document.getElementById('rugby-capture-img');
+            if (img) {
+                img.dataset.matchStep = '0';
+                if (img.complete && img.naturalWidth === 0) {
+                    handleRugbyImageError(img);
+                } else if (img.complete && img.naturalWidth > 0) {
+                    handleRugbyImageLoad();
+                }
+            }
+            switchSport('rugby');
+        });
+    </script>
+</body>
+</html>
+```[cite: 1, 2]
+
+Assurez-vous simplement que le fichier image **`logo oeil du club.png`** est bien placé dans le même dossier que votre fichier `.html`[cite: 1, 2]. Si vous souhaitez modifier d'autres emplacements (comme le logo Sport Tracker ou d'autres visuels), dites-le-moi !
